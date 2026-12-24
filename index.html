@@ -1107,7 +1107,7 @@ window.__hideLoader=hide;setTimeout(hide,3000);window.addEventListener('error',f
   </div>
   <form class="form reveal" id="qForm" novalidate>
     <div class="fg">
-      <div class="fld"><label for="f-name">Name <sup>*</sup></label><input id="f-name" value="Demo User" name="name" autocomplete="name" required><span class="em"></span></div>
+      <div class="fld"><label for="f-name">Name <sup>*</sup></label><input id="f-name" value="Samar" name="name" autocomplete="name" required><span class="em"></span></div>
       <div class="fld"><label for="f-ph">Phone Number <sup>*</sup></label><input id="f-ph" value="+91 90000 00000" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 …" required><span class="em"></span></div>
       <div class="fld full"><label for="f-loc">Location <sup>*</sup></label><input id="f-loc" value="Demo Area, Sitapur" name="location" autocomplete="address-level2" required><span class="em"></span></div>
       <div class="fld full"><label for="f-msg">Message</label><textarea id="f-msg" name="message">Demo: 500 kg mixed plastic, pickup required.</textarea><span class="em"></span></div>
@@ -1711,5 +1711,49 @@ document.addEventListener('pointerdown',function(e){var c=e.target.closest('.has
 @media(max-width:700px){.smr-wrap .smr-pic{min-height:0;padding:16px 16px 0;gap:8px}.smr-wrap .smr-pic img{width:128px;height:128px}}
 </style>
 <style>.story-dots,.story-count,.story-caps .cap .n{display:none!important}</style>
+<style>
+#story,.story,.story-stage{background:linear-gradient(180deg,#3f86cf 0%,#79b4e8 40%,#c4e0f5 75%,#eef7fb 100%)!important}
+#city{display:none}#storySvg>rect:first-of-type{opacity:0}
+.story-top .eyebrow{color:#fff}
+/* galaxy movement in place of water */
+.h2o{display:none!important}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(circle,rgba(23,160,80,.55) 1.4px,transparent 2px),radial-gradient(circle,rgba(30,120,220,.4) 1px,transparent 1.6px);background-size:74px 68px,47px 53px;animation:drift 18s linear infinite,twinkle 3.5s ease-in-out infinite alternate;opacity:.5}
+@keyframes drift{to{background-position:74px -68px,-47px 53px}}
+@keyframes twinkle{to{opacity:.18}}
+.why-card,.t-card,.cbox{padding:14px 16px!important;min-height:0!important;font-size:.88rem}
+.why-card h3,.t-card h3,.cbox h3{font-size:1rem}
+.why-card,.t-card,.pk,.sv-card{translate:0 0;animation:floaty 5s ease-in-out infinite}
+.why-card:nth-child(even),.t-card:nth-child(even),.pk:nth-child(even),.sv-card:nth-child(even){animation-delay:-2.5s}
+@keyframes floaty{50%{translate:0 -7px}}
+@media(prefers-reduced-motion:reduce){.stars,.why-card,.t-card,.pk,.sv-card{animation:none!important}}
+</style>
+<script>
+(function(){
+function stars(){document.querySelectorAll('.hascard').forEach(function(c){if(c.querySelector(':scope>.stars'))return;var x=document.createElement('span');x.className='stars';x.setAttribute('aria-hidden','true');c.appendChild(x)})}
+addEventListener('load',function(){stars();setTimeout(stars,1700)});document.addEventListener('click',stars);
+var far=document.getElementById('far');if(!far)return;
+function r(x,y,w,h){return '<path d="M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z"/>'}
+function dome(x,y,w){return '<path d="M'+x+' '+y+'C'+(x-w*.15)+' '+(y-w*.6)+' '+(x+w*.35)+' '+(y-w*.6)+' '+(x+w/2)+' '+(y-w*.85)+'C'+(x+w*.65)+' '+(y-w*.6)+' '+(x+w*1.15)+' '+(y-w*.6)+' '+(x+w)+' '+y+'zM'+(x+w/2)+' '+(y-w*.85)+'v-14"/>'}
+function arch(x,w,h){return '<path d="M'+x+' 500v-'+(h-w/2)+'q0-'+w/2+' '+w/2+'-'+w*.7+'q'+w/2+' '+w*.2+' '+w/2+' '+w*.7+'v'+(h-w/2)+'"/>'}
+function minar(x,h){return r(x,500-h,22,h)+r(x-5,500-h*.66,32,7)+r(x-5,500-h,32,7)+dome(x,500-h,22)}
+var a='',i;
+/* Rumi Darwaza */
+a+=r(40,370,190,130)+arch(85,100,125)+arch(103,64,92)+dome(110,370,50)+minar(30,170)+minar(218,170);
+for(i=0;i<9;i++)a+=dome(48+i*20,370,13);
+/* Bara Imambara */
+a+=r(290,400,220,100);for(i=0;i<6;i++)a+=arch(300+i*35,26,62);
+a+=dome(372,400,56)+dome(305,400,30)+dome(465,400,30)+minar(268,220)+minar(510,220);
+/* Husainabad clock tower */
+a+=r(610,250,50,250)+r(600,280,70,10)+r(600,400,70,10)+r(618,215,34,35)+dome(620,215,30)+'<circle cx="635" cy="320" r="17"/><path d="M635 309v11h9"/>'+arch(622,26,60);
+/* Chota Imambara */
+a+=r(740,420,170,80)+r(780,385,90,35)+dome(790,385,70)+dome(745,420,32)+dome(875,420,32);for(i=0;i<5;i++)a+=arch(750+i*32,22,48);
+/* Vidhan Sabha */
+a+=r(960,410,200,90);for(i=0;i<9;i++)a+=r(975+i*20,425,6,75);a+=r(1020,385,80,25)+dome(1030,385,60);
+var one='<g fill="#e9f3fb" stroke="#35618a" stroke-width="2" stroke-linejoin="round">'+a+'</g>',o='';
+for(i=-1;i<5;i++)o+='<g transform="translate('+i*1200+' 0)" opacity=".88">'+one+'</g>';
+var cl='';[[120,110],[520,70],[900,150],[1500,100],[2100,130],[2700,80],[3300,140]].forEach(function(c){[[0,0,90,26],[50,-18,60,34],[-55,8,60,18],[95,8,70,19]].forEach(function(e){cl+='<ellipse cx="'+(c[0]+e[0])+'" cy="'+(c[1]+e[1])+'" rx="'+e[2]+'" ry="'+e[3]+'"/>'})});
+far.innerHTML='<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><g fill="#fff" opacity=".85" filter="url(#soft)">'+cl+'</g>'+o;
+})();
+</script>
 </body>
 </html>
