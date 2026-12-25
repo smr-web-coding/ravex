@@ -1963,13 +1963,17 @@ mask-image:linear-gradient(transparent 0,rgba(0,0,0,.25) 8%,rgba(0,0,0,.75) 17%,
 </style>
 <script>
 (function(){var svg=document.getElementById('storySvg'),w=document.getElementById('world'),t=document.getElementById('truck');if(!svg||!w||!t)return;
-var st=svg.querySelectorAll('#gRoad stop'),c=['#3a3d41','#25272a','#141517'];
+var st=svg.querySelectorAll('#gRoad stop'),c=['#73787f','#5e636a','#4a4f55'];
 for(var i=0;i<st.length;i++)st[i].setAttribute('stop-color',c[Math.min(i,2)]);
 var k=w.querySelector('rect[y="462"][height="8"]');if(k)k.setAttribute('fill','#8d9399');
 function r(y,h,f,d){return '<rect x="-200" y="'+y+'" width="5400" height="'+h+'" fill="'+f+'"/>'}
 var rail='';for(var x=-200;x<5200;x+=60)rail+='<rect x="'+x+'" y="446" width="5" height="18" fill="#707880"/>';
 rail+=r(447,7,'#c3cad0')+r(449,2,'#8d969d');
-t.insertAdjacentHTML('beforebegin','<g id="hw">'+rail+r(474,4,'#f2b705')+r(481,2,'#f2b705')+r(575,5,'#f4f4f4')+'</g>')})();
+t.insertAdjacentHTML('beforebegin','<g id="hw">'+rail+r(474,4,'#f2b705')+r(481,2,'#f2b705')+r(575,5,'#f4f4f4')+'</g>');
+var nr='';for(var y=-200;y<5200;y+=48)nr+='<rect x="'+y+'" y="546" width="6" height="30" rx="2" fill="#7c858d"/>';
+nr+=r(549,6,'#d9dee2')+r(553,2,'#98a1a8')+r(563,5,'#d9dee2')+r(566,2,'#98a1a8')+r(576,16,'#cfd2d4')+r(576,3,'#eef0f1');
+for(var z=-200;z<5200;z+=56)nr+='<rect x="'+z+'" y="581" width="28" height="11" fill="#f2b705"/><rect x="'+(z+28)+'" y="581" width="28" height="11" fill="#2b2d30"/>';
+t.insertAdjacentHTML('afterend','<g id="hwNear">'+nr+'</g>')})();
 </script>
 </body>
 </html>
