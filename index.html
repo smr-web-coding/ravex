@@ -1756,7 +1756,7 @@ a+=r(740,420,170,80)+r(780,385,90,35)+dome(790,385,70)+dome(745,420,32)+dome(875
 /* Vidhan Sabha */
 a+=r(960,410,200,90);for(i=0;i<9;i++)a+=r(975+i*20,425,6,75);a+=r(1020,385,80,25)+dome(1030,385,60);
 var one='<g fill="#e9f3fb" stroke="#35618a" stroke-width="2" stroke-linejoin="round">'+a+'</g>',o='';
-for(i=-1;i<5;i++)o+='<g transform="translate('+i*1200+' -38)">'+one+'</g>';
+for(i=-1;i<4;i++)o+='<g transform="translate('+i*1800+' -288) scale(1.5)">'+one+'</g>';
 var cl='';[[120,110],[520,70],[900,150],[1500,100],[2100,130],[2700,80],[3300,140]].forEach(function(c){[[0,0,90,26],[50,-18,60,34],[-55,8,60,18],[95,8,70,19]].forEach(function(e){cl+='<ellipse cx="'+(c[0]+e[0])+'" cy="'+(c[1]+e[1])+'" rx="'+e[2]+'" ry="'+e[3]+'"/>'})});
 far.innerHTML='<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><g fill="#fff" opacity=".85" filter="url(#soft)">'+cl+'</g>'+o;
 })();
@@ -1961,5 +1961,15 @@ mask-image:linear-gradient(transparent 0,rgba(0,0,0,.25) 8%,rgba(0,0,0,.75) 17%,
 .marq,.marq *{font-size:12px!important;line-height:1.4!important}
 .marq svg{width:12px!important;height:12px!important}
 </style>
+<script>
+(function(){var svg=document.getElementById('storySvg'),w=document.getElementById('world'),t=document.getElementById('truck');if(!svg||!w||!t)return;
+var st=svg.querySelectorAll('#gRoad stop'),c=['#3a3d41','#25272a','#141517'];
+for(var i=0;i<st.length;i++)st[i].setAttribute('stop-color',c[Math.min(i,2)]);
+var k=w.querySelector('rect[y="462"][height="8"]');if(k)k.setAttribute('fill','#8d9399');
+function r(y,h,f,d){return '<rect x="-200" y="'+y+'" width="5400" height="'+h+'" fill="'+f+'"/>'}
+var rail='';for(var x=-200;x<5200;x+=60)rail+='<rect x="'+x+'" y="446" width="5" height="18" fill="#707880"/>';
+rail+=r(447,7,'#c3cad0')+r(449,2,'#8d969d');
+t.insertAdjacentHTML('beforebegin','<g id="hw">'+rail+r(474,4,'#f2b705')+r(481,2,'#f2b705')+r(575,5,'#f4f4f4')+'</g>')})();
+</script>
 </body>
 </html>
